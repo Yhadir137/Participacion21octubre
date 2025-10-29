@@ -1,0 +1,32 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<h2>Listado de Estudiantes</h2>
+<a href="{{ url_for('estudiantes_controller.add') }}" class="btn btn-primary mb-3">Agregar Estudiante</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Apellidos</th>
+            <th>Fecha Nac.</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for estudiante in estudiantes %}
+        <tr>
+            <td>{{ estudiante.id }}</td>
+            <td>{{ estudiante.nombre }}</td>
+            <td>{{ estudiante.apellidos }}</td>
+            <td>{{ estudiante.fecha_nacimiento }}</td>
+            <td>
+                <a href="{{ url_for('estudiantes_controller.edit', id=estudiante.id) }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{{ url_for('estudiantes_controller.delete', id=estudiante.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Está seguro de eliminar a {{ estudiante.nombre }} {{ estudiante.apellidos }}?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

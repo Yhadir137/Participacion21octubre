@@ -1,0 +1,22 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<h2>Editar Usuario: {{ usuario.usuario }}</h2>
+<form method="POST" action="{{ url_for('usuarios_controller.edit', id=usuario.id) }}">
+    <div class="mb-3">
+        <label for="usuario" class="form-label">Usuario</label>
+        <input type="text" class="form-control" name="usuario" value="{{ usuario.usuario }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="correo" class="form-label">Correo</label>
+        <input type="email" class="form-control" name="correo" value="{{ usuario.correo }}" required>
+    </div>
+    <div class="mb-3">
+        <label for="celular" class="form-label">Celular</label>
+        <input type="text" class="form-control" name="celular" value="{{ usuario.celular }}" required>
+    </div>
+    <p class="text-muted">Para cambiar la contraseña, debe hacerse directamente en la base de datos o implementar una ruta separada.</p>
+    <button type="submit" class="btn btn-success">Actualizar Usuario</button>
+    <a href="{{ url_for('usuarios_controller.index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

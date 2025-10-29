@@ -1,0 +1,33 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+<h2>Listado de Usuarios</h2>
+<a href="{{ url_for('usuarios_controller.add') }}" class="btn btn-primary mb-3">Agregar Usuario</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Correo</th>
+            <th>Celular</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for user in usuarios %}
+        <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.usuario }}</td>
+            <td>{{ user.correo }}</td>
+            <td>{{ user.celular }}</td>
+            <td>
+                <a href="{{ url_for('usuarios_controller.edit', id=user.id) }}" class="btn btn-warning btn-sm">Editar</a>
+                <a href="{{ url_for('usuarios_controller.delete', id=user.id) }}" class="btn btn-danger btn-sm" onclick=
+                "return confirm('¿Está seguro de eliminar al usuario {{ user.usuario }}?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
